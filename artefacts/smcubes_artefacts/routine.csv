@@ -1,0 +1,254 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_26.00.b,,GEN,FREEBIRD,R_F_26.00.b,R_F_26.00.b,Generating F_26.00.b - Forbearance management and quality of forbearance (II),"Update TableCube
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_FNNCL_ASST_INSTRMNT_ANNX_V,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN,
+FRBRNC_STTS = FRBRNC_STTS,
+GRSS_CRRYNG_AMNT = GRSS_CRRYNG_AMNT,
+PRFRMNG_STTS = PRFRMNG_STTS,
+PRFRMNG_STTS_RSN = PRFRMNG_STTS_RSN,
+GRNTD_FRBRNC_CRRNT_RPRTNG_PRD = GRNTD_FRBRNC_CRRNT_RPRTNG_PRD,
+INSTTTNL_SCTR = INSTTTNL_SCTR;",,2026-03-01,9999-12-31
+R_F_26.00.b_ALL,,GEN,FREEBIRD,R_F_26.00.b_ALL,R_F_26.00.b_ALL,Generating common rules for F_26.00.b - Forbearance management and quality of forbearance (II),"Update DataPointCube -- Template 26.00 shall be reported by institutions that exceed the relevant threshold specified in Commission Implementing Regulation (EU) 2024/3117
+select *
+set
+TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_711,
+FRBRNC_STTS= FRBRNC_STTS_1
+where
+FNRP_RPRTNG_SCHM = FNRP_RPRTNG_SCHM_1
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_6, ACCNTNG_CLSSFCTN_76,ACCNTNG_CLSSFCTN_77,ACCNTNG_CLSSFCTN_74, ACCNTNG_CLSSFCTN_8, ACCNTNG_CLSSFCTN_9, ACCNTNG_CLSSFCTN_41, ACCNTNG_CLSSFCTN_44, ACCNTNG_CLSSFCTN_4, ACCNTNG_CLSSFCTN_49, ACCNTNG_CLSSFCTN_7, ACCNTNG_CLSSFCTN_73)
+and 
+(FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS = ABSTRCT_INSTRMNT_RL_TYP_15
+or
+RNGTTD_DBT_SCRTY_TYP = RNGTTD_DBT_SCRTY_TYP_3 )
+and TYP_FNNCL_ASST_INSTRMNT_ANNX_V = TYP_INSTRMNT_1117;",,2026-03-01,9999-12-31
+R_F_26.00.b_C0010,,GEN,FREEBIRD,R_F_26.00.b_C0010,R_F_26.00.b_C0010,Generating F_26.00.b - Loans and advances with forbearance measures,The algorithm for this column is defined in the row routines.,,2026-03-01,9999-12-31
+R_F_26.00.b_C0030,,GEN,FREEBIRD,R_F_26.00.b_C0030,R_F_26.00.b_C0030,Generating F_26.00.b - Loans and advances with forbearance measures: of which: having been granted forbearance measures during the period,"Update DataPointCube
+set
+GRNTD_FRBRNC_CRRNT_RPRTNG_PRD = GRNTD_FRBRNC_CRRNT_RPRTNG_PRD_1
+where
+DT_FRBRNC_MSRS falls within the reporting period preceding DT_RFRNC; -- The date on which the forbearance measures were granted must fall within the current reporting period.",,2026-03-01,9999-12-31
+R_F_26.00.b_C0040,,GEN,FREEBIRD,R_F_26.00.b_C0040,R_F_26.00.b_C0040,Generating F_26.00.b - Loans and advances with forbearance measures: of which: Households,"Update DataPointCube
+set
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer 
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1)
+)
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15);",,2026-03-01,9999-12-31
+R_F_26.00.b_C0060,,GEN,FREEBIRD,R_F_26.00.b_C0060,R_F_26.00.b_C0060,Generating F_26.00.b - Loans and advances with forbearance measures: of which: Households: of which: having been granted forbearance measures during the period,"Update DataPointCube
+set
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A,
+GRNTD_FRBRNC_CRRNT_RPRTNG_PRD = GRNTD_FRBRNC_CRRNT_RPRTNG_PRD_1
+where
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer 
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1)
+)
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15)
+and DT_FRBRNC_MSRS falls within the reporting period preceding DT_RFRNC; -- The date on which the forbearance measures were granted must fall within the current reporting period.",,2026-03-01,9999-12-31
+R_F_26.00.b_C0070,,GEN,FREEBIRD,R_F_26.00.b_C0070,R_F_26.00.b_C0070,Generating F_26.00.b - Loans and advances with forbearance measures: of which: Non-financial corporations,"Update DataPointCube
+set
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer 
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_26.00.b_C0090,,GEN,FREEBIRD,R_F_26.00.b_C0090,R_F_26.00.b_C0090,Generating F_26.00.b - Loans and advances with forbearance measures: of which: Non-financial corporations: of which: having been granted forbearance measures during the period,"Update DataPointCube
+set
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11,
+GRNTD_FRBRNC_CRRNT_RPRTNG_PRD = GRNTD_FRBRNC_CRRNT_RPRTNG_PRD_1
+where
+(
+(ENTTY_RL_TYP in 
+(
+ENTTY_RL_TYP_20,
+ENTTY_RL_TYP_28
+) -- Seller; Loan debtor
+and MN_DBTR_INDCTR = MN_DBTR_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_27  -- Deposit taking corporation
+and MN_DPST_TKNG_CRPRTN_INDCTR = MN_DPST_TKNG_CRPRTN_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_19  -- Lessee
+and MN_LSS_INDCTR = MN_LSS_INDCTR_1)
+or
+(ENTTY_RL_TYP = ENTTY_RL_TYP_8  -- Issuer 
+and PRMRY_ISSR_INDCTR = PRMRY_ISSR_INDCTR_1)
+)
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+and DT_FRBRNC_MSRS falls within the reporting period preceding DT_RFRNC; -- The date on which the forbearance measures were granted must fall within the current reporting period.",,2026-03-01,9999-12-31
+R_F_26.00.b_R0130,,GEN,FREEBIRD,R_F_26.00.b_R0130,R_F_26.00.b_R0130,Generating F_26.00.b - Gross carrying amount of non-performing forborne loans and advances that failed to meet the non-performing exit criteria,"Update DataPointCube
+set
+GRSS_CRRYNG_AMNT = GRSS_CRRYNG_AMNT,
+PRFRMNG_STTS =  = CRDT_QLTY_1,
+PRFRMNG_STTS_RSN = PRFRMNG_STTS_RSN_1
+where
+GRSS_CRRYNG_AMNT > 0
+and
+(PRFRMNG_STTS = CRDT_QLTY_1 
+or
+DBT_SCRTY_PRFRMNG_STTS_TYP = SCRTY_EXCHNG_TRDBL_DRVTV_TYP_20)
+and
+PRFRMNG_STTS_RSN = PRFRMNG_STTS_RSN_1;",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,Populate Gross carrying amount (GRSS_CRRYNG_AMNT) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,GRSS_CRRYNG_AMNT,Populate Gross carrying amount (GRSS_CRRYNG_AMNT) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.GRSS_CRRYNG_AMNT""})
+	def GRSS_CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.GRSS_CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.INSTRMNT_RL.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__PRFRMNG_STTS_RSN,,GEN,FREEBIRD,Populate The reason for the choice of Performing status (PRFRMNG_STTS_RSN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,PRFRMNG_STTS_RSN,Populate The reason for the choice of Performing status (PRFRMNG_STTS_RSN) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.PRFRMNG_STTS_RSN""})
+	def PRFRMNG_STTS_RSN(self):
+		return self.INSTRMNT_RL.PRFRMNG_STTS_RSN
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__FRBRNC_STTS,,GEN,FREEBIRD,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,FRBRNC_STTS,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""INSTRMNT_RL.FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS""})
+	def FRBRNC_STTS(self):
+		return {'15': '1'}.get(self.INSTRMNT_RL.FNNCL_ASST_INSTRMNT_TYP_RNGTTN_STTS)
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_INSTRMNT_RL__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_INSTRMNT_RL slice in report F 26.00.b,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,Populate Gross carrying amount (GRSS_CRRYNG_AMNT) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,GRSS_CRRYNG_AMNT,Populate Gross carrying amount (GRSS_CRRYNG_AMNT) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def GRSS_CRRYNG_AMNT(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__TYP_FNNCL_ASST_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,TYP_FNNCL_ASST_INSTRMNT_ANNX_V,Populate Type of Financial Asset Instrument according to Annex V (TYP_FNNCL_ASST_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_ASST_INSTRMNT_ANNX_V(self):
+		return self.LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.TYP_FNNCL_ASST_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__FRBRNC_STTS,,GEN,FREEBIRD,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,FRBRNC_STTS,Populate Forbearance and renegotiation status (FRBRNC_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.RNGTTD_DBT_SCRTY_TYP""})
+	def FRBRNC_STTS(self):
+		return {'3': '1'}.get(self.SCRTY_EXCHNG_TRDBL_DRVTV.RNGTTD_DBT_SCRTY_TYP)
+",,,
+BIRD_EX_VALUE__F_26.00.b_OL__TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT slice in report F 26.00.b,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.DBT_SCRTY_PRFRMNG_STTS_TYP""})
+	def PRFRMNG_STTS(self):
+		return {'19': '11', '20': '1'}.get(self.SCRTY_EXCHNG_TRDBL_DRVTV.DBT_SCRTY_PRFRMNG_STTS_TYP)
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0010_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0010 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0010 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0030_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0030 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0030 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0040_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0040 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0040 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0060_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0060 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0060 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0070_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0070 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0070 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_26.00.b_R0130_C0090_OL__GRSS_CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0090 (F 26.00.b)",metric_value,"Aggregate Gross carrying amount (GRSS_CRRYNG_AMNT) for datapoint row 0130, column 0090 (F 26.00.b)","	@lineage(dependencies={""TYP_INSTRMNT_1117_INSTRMNT_RL.GRSS_CRRYNG_AMNT"", ""TYP_INSTRMNT_1117_LNG_BLNC_SHT_RCGNSD_SCRTY_PSTN_PRDNTL_PRTFL_ACCNTNG_CLSSFCTN_ASSGNMNT.GRSS_CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_26_00_b_OLs:
+			value = item.GRSS_CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
